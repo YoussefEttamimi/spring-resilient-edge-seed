@@ -1,0 +1,27 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Profile: docker  —  PostgreSQL + Redis  (docker compose up --build)
+# ──────────────────────────────────────────────────────────────────────────────
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/aggregatordb
+    username: aggregator
+    password: ${POSTGRES_PASSWORD:secret}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Redis cache replaces Caffeine in production
+  cache:
+    type: redis
+  data:
+    redis:
+      host: redis
+      port: 6379
+      timeout: 2s
+
+logging:
+  level:
+    com.community.aggregator: INFO

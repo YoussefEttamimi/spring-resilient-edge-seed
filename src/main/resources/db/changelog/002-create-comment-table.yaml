@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-comment-table
+      author: community
+      comment: "Create the comment table — user notes attached to a local institution record.
+                N-side of the Institution (1) → (N) Comment relationship."
+      changes:
+        - createTable:
+            tableName: comment
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: institution_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_comment_institution
+                    references: institution(id)
+              - column:
+                  name: content
+                  type: VARCHAR(2000)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: author
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+        - createIndex:
+            tableName: comment
+            indexName: idx_comment_institution_id
+            columns:
+              - column:
+                  name: institution_id
+      rollback:
+        - dropTable:
+            tableName: comment

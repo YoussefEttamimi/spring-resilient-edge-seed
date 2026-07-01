@@ -1,0 +1,30 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Profile: test  —  fast, in-memory H2, short circuit breaker timeouts
+# ──────────────────────────────────────────────────────────────────────────────
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    show-sql: false
+    properties:
+      hibernate:
+        generate_statistics: true
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      publicData:
+        slidingWindowSize: 4
+        minimumNumberOfCalls: 2
+        waitDurationInOpenState: 1s
+        failureRateThreshold: 50
+  ratelimiter:
+    instances:
+      publicData:
+        limitForPeriod: 100
+        limitRefreshPeriod: 1s
+        timeoutDuration: 0s

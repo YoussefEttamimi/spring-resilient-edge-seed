@@ -1,0 +1,16 @@
+# Force LF line endings in the repository for all text files.
+* text=auto eol=lf
+
+# Shell scripts must use LF (CRLF breaks bash on Linux/Mac)
+*.sh text eol=lf
+mvnw text eol=lf
+
+# Windows batch files use CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary files — no EOL conversion
+*.jar binary
+*.class binary
+*.png binary
+*.jpg binary

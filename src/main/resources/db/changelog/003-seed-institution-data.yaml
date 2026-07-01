@@ -1,0 +1,83 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-seed-institution-data
+      author: community
+      comment: "Seed three institutions as favorites so the app has data from first run,
+                even when the external API is unreachable."
+      changes:
+        - insert:
+            tableName: institution
+            columns:
+              - column:
+                  name: external_id
+                  value: post-1
+              - column:
+                  name: name
+                  value: Hospital General de Zona Norte
+              - column:
+                  name: description
+                  value: Centro de salud pública de referencia regional con 450 camas.
+              - column:
+                  name: category
+                  value: group-1
+              - column:
+                  name: favorite
+                  valueBoolean: true
+              - column:
+                  name: created_at
+                  valueDate: "2024-01-01 00:00:00"
+              - column:
+                  name: updated_at
+                  valueDate: "2024-01-01 00:00:00"
+        - insert:
+            tableName: institution
+            columns:
+              - column:
+                  name: external_id
+                  value: post-2
+              - column:
+                  name: name
+                  value: Escuela Técnica Nacional No. 42
+              - column:
+                  name: description
+                  value: Institución educativa de nivel técnico-superior.
+              - column:
+                  name: category
+                  value: group-1
+              - column:
+                  name: favorite
+                  valueBoolean: false
+              - column:
+                  name: created_at
+                  valueDate: "2024-01-01 00:00:00"
+              - column:
+                  name: updated_at
+                  valueDate: "2024-01-01 00:00:00"
+        - insert:
+            tableName: institution
+            columns:
+              - column:
+                  name: external_id
+                  value: post-3
+              - column:
+                  name: name
+                  value: Centro Comunitario Sur
+              - column:
+                  name: description
+                  value: Espacio de servicios sociales y culturales para la comunidad.
+              - column:
+                  name: category
+                  value: group-1
+              - column:
+                  name: favorite
+                  valueBoolean: true
+              - column:
+                  name: created_at
+                  valueDate: "2024-01-01 00:00:00"
+              - column:
+                  name: updated_at
+                  valueDate: "2024-01-01 00:00:00"
+      rollback:
+        - delete:
+            tableName: institution
+            where: external_id IN ('post-1','post-2','post-3')

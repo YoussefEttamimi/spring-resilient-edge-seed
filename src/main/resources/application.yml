@@ -1,0 +1,66 @@
+spring:
+  application:
+    name: spring-resilient-edge-seed
+
+  # JPA — ddl-auto:validate means Hibernate ONLY validates the schema;
+  # Liquibase is the sole owner of DDL (creation, migration, seed data).
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+  cache:
+    type: caffeine
+    cache-names:
+      - institutions-list
+      - idempotency-keys
+
+app:
+  public-data:
+    base-url: https://jsonplaceholder.typicode.com
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      publicData:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        waitDurationInOpenState: 10s
+        failureRateThreshold: 50
+        slowCallRateThreshold: 100
+        slowCallDurationThreshold: 3s
+        eventConsumerBufferSize: 10
+  ratelimiter:
+    instances:
+      publicData:
+        limitForPeriod: 20
+        limitRefreshPeriod: 1s
+        timeoutDuration: 0s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,circuitbreakers,ratelimiters
+  endpoint:
+    health:
+      show-details: always
+  health:
+    circuitbreakers:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
